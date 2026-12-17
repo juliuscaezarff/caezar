@@ -127,7 +127,22 @@ a:hover {
 }
 
 a:hover:not(.no-underline) {
-  text-decoration: underline;
+  text-decoration-line: underline;
+}
+
+.decoration-dotted {
+  text-decoration-color: color-mix(in srgb, var(--foreground) 25%, transparent);
+}
+
+@media (hover: hover) {
+  .decoration-dotted:hover {
+    color: var(--foreground);
+    text-decoration-color: var(--foreground);
+  }
+}
+
+.decoration-dotted:focus-visible {
+  text-decoration-color: var(--foreground);
 }
 
 /* Text selection styles */
