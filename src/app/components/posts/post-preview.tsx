@@ -28,7 +28,7 @@ const PostPreview = ({
       <motion.div className="group flex justify-between pb-6">
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-1">
-            <h2 className="text-base transition duration-200 ease-in-out group-hover:text-neutral-500">
+            <h2 className={`text-base transition duration-200 ease-in-out group-hover:text-neutral-500 ${!showDate ? "text-[var(--muted-foreground)]" : ""}`}>
               {title}
             </h2>
             <ArrowRight
@@ -36,7 +36,7 @@ const PostPreview = ({
               strokeWidth={2.6}
             />
           </div>
-          <p className="max-w-lg text-sm tracking-[0.01em] text-neutral-400">
+          <p className={`max-w-lg text-sm tracking-[0.01em] ${showDate ? "text-neutral-400" : "text-[var(--muted-foreground)]"}`}>
             {description}
           </p>
         </div>
