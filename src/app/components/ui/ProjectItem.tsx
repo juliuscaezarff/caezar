@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { CustomTooltip } from "./Tooltip";
 import { cn } from "@/lib/utils";
 
@@ -45,7 +46,9 @@ const ProjectPreview: React.FC<ProjectPreviewProps> = ({
   }
 
   return (
-    <img
+    <Image
+      width={320}
+      height={160}
       src={src}
       alt={alt}
       className={cn("w-full h-full object-cover", className)}
@@ -58,7 +61,9 @@ const ProjectAvatar: React.FC<ProjectAvatarProps> = ({
   alt,
   className,
 }) => (
-  <img
+  <Image
+    width={32}
+    height={32}
     src={src}
     alt={alt}
     className={cn(
@@ -79,11 +84,11 @@ export const ProjectItem: React.FC<ProjectItemProps> = ({
   return (
     <div className={cn("mb-8", className)}>
       <div className="flex items-start">
-        <div className="w-10 h-10 mr-4 flex-shrink-0">
+        <div className="w-8 h-8 mr-3 flex-shrink-0">
           <ProjectAvatar src={logo} alt={`${title} logo`} />
         </div>
 
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <CustomTooltip
             text={title}
             href={link}
