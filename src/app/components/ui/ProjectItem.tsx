@@ -7,9 +7,10 @@ import { cn } from "@/lib/utils";
 
 interface ProjectItemProps {
   title: string;
-  link: string;
-  logo: string;
-  description: string;
+  link?: string;
+  logo?: string;
+  logoClassName?: string;
+  description?: string;
   preview?: string;
   className?: string;
 }
@@ -67,7 +68,7 @@ const ProjectAvatar: React.FC<ProjectAvatarProps> = ({
     src={src}
     alt={alt}
     className={cn(
-      "w-full h-full rounded-full object-cover border border-[var(--border)]",
+      "w-full h-full object-cover",
       className
     )}
   />
@@ -77,32 +78,37 @@ export const ProjectItem: React.FC<ProjectItemProps> = ({
   title,
   link,
   logo,
+  logoClassName,
   description,
-  preview = "/default.png",
+  preview,
   className,
 }) => {
   return (
     <div className={cn("mb-8", className)}>
       <div className="flex items-start">
-        <div className="w-8 h-8 mr-3 flex-shrink-0">
-          <ProjectAvatar src={logo} alt={`${title} logo`} />
+        <div className="w-8 h-8 mr-3 flex-shrink-0 overflow-hidden rounded-full border border-[var(--border)]">
+          {logo ? <ProjectAvatar src={logo} alt={`${title} logo`} className={logoClassName} /> : <span aria-hidden="true" className="flex h-full w-full items-center justify-center rounded-full text-sm text-[var(--muted-foreground)]">{title.slice(0, 1)}</span>}
         </div>
 
         <div className="min-w-0 flex-1">
-          <CustomTooltip
-            text={title}
-            href={link}
-            content={
-              <div className="w-full h-40 overflow-hidden rounded">
-                <ProjectPreview src={preview} alt={`${title} preview`} />
-              </div>
-            }
-            side="right"
-            sideOffset={16}
-          />
-          <p className="text-sm text-[var(--muted-foreground)] mt-1">
-            {description}
-          </p>
+          {link && preview ? (
+            <CustomTooltip
+              text={title}
+              href={link}
+              content={
+                <div className="w-full h-40 overflow-hidden rounded">
+                  <ProjectPreview src={preview} alt={`${title} preview`} />
+                </div>
+              }
+              side="right"
+              sideOffset={16}
+            />
+          ) : link ? (
+            <a href={link} target="_blank" rel="noopener noreferrer" className="text-[var(--muted-foreground)] underline decoration-dotted underline-offset-3">{title}</a>
+          ) : (
+            <span className="text-[var(--foreground)]">{title}</span>
+          )}
+          {description && <p className="text-sm text-[var(--muted-foreground)] mt-1">{description}</p>}
         </div>
       </div>
     </div>
