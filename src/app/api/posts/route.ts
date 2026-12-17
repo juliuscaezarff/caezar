@@ -16,7 +16,7 @@ export async function GET() {
     });
 
     return Response.json({ postsMetadata });
-  } catch (error) {
+  } catch {
     return new Response(JSON.stringify({ error: "Failed to load posts" }), {
       status: 500,
       headers: { "Content-Type": "application/json" },
