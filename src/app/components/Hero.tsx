@@ -1,102 +1,37 @@
-'use client';
-import React from 'react';
-import { SocialLink } from './ui/SocialLinks';
-import { CustomTooltip } from './ui/Tooltip';
-import LinkText from './md/LinkText';
+"use client";
 
-const Hero: React.FC = () => {
+import Image from "next/image";
+import { SocialLink } from "./ui/SocialLinks";
+import { CustomTooltip } from "./ui/Tooltip";
+
+const inlineLink = "inline-flex items-baseline gap-1 text-[var(--foreground)] underline decoration-dotted underline-offset-4 decoration-[var(--muted-foreground)]";
+
+export default function Hero() {
   return (
-    <div className="py-8 px-4">
-      <h1 className="text-3xl font-bold mb-2 text-[var(--foreground)]">
-        hey, i&apos;m julius.
-      </h1>
-      <div className="max-w-2xl">
-        <p className=" text-base text-[var(--foreground)] mb-6">
-          software enginner building ideas
+    <div className="px-4 py-8 sm:py-10">
+      <div className="max-w-2xl lg:max-w-[55%] text-base leading-relaxed text-[var(--muted-foreground)] space-y-5">
+        <h1 className="sr-only">Julius Caezar</h1>
+        <p>
+          hey, i’m Julius, a founding engineer at{" "}
+          <a href="https://courtline.io/" target="_blank" rel="noopener noreferrer" className={inlineLink}>
+            <Image src="/companies/courtline.jpeg" alt="" width={16} height={16} className="size-4 rounded-sm self-center object-cover" />
+            Courtline
+          </a>. i’m a software engineer who enjoys building thoughtful digital products,
+          from full-stack applications to the small details that make an interface feel right.
         </p>
-
-        <p className="text-base text-[var(--foreground)]">
-          <CustomTooltip
-            text="frontend"
-            content="React, Next.js, Vite, Turborepo, React Native, JavaScript, TypeScript, Tailwind, Shadcn/ui, Radix, Base UI"
-            underlined={false}
-          />
-          ,{" "}
-          <CustomTooltip
-            text="backend"
-            content="Node.js, Bun, NestJS, Express, Drizzle, Prisma, Supabase, MongoDB, PostgreSQL, APIs RESTful, Webhooks, OAuth, Server Actions"
-            underlined={false}
-          />
-          ,{" "}
-          <CustomTooltip
-            text="tools"
-            content="Git, GitHub, Docker, Vercel, Figma, Visual Studio Code, Stripe, CI/CD, Vitest, Jest"
-            underlined={false}
-          />
-          ,{" "}
-          <CustomTooltip
-            text="ai"
-            content="TensorFlow, PyTorch, LangChain, Hugging Face"
-            underlined={false}
-          />
-          — whatever gets the job done.
+        <p>
+          i launched <a className={inlineLink} href="https://helpmind.com.br" target="_blank" rel="noopener noreferrer">HelpMind</a>.
+          i’ve also won <CustomTooltip text="hackathons" imageUrl="/hackhaton-preview.png" emphasized /> and written about what i learn.
+          from time to time, i build small components at{" "}
+          <a className={inlineLink} href="https://github.com/caezarff" target="_blank" rel="noopener noreferrer">caezarLabs</a>.
         </p>
-
-        <p className="mb-4 text-base text-[var(--foreground)]">
-          i launched the{' '}
-          <LinkText href="https://helpmind.com.br" subtle>
-            HelpMind
-          </LinkText>
-          . <br />
-        </p>
-
-        <p className="text-base text-[var(--foreground)]">
-          i’ve also won a few{" "}
-          <CustomTooltip text="hackathons" imageUrl="/hackhaton-preview.png" underlined={false}/>
-          <br />
-          participated in events, wrote articles, and created projects.{" "}
-        </p>
-
-        <p className="mb-4 text-base text-[var(--foreground)]">
-          also coding in{' '}
-          <LinkText href="https://github.com/caezarff" subtle>
-            caezarLabs
-          </LinkText>
-          .
-        </p>
-
-        <div className="my-8">
-          <div className="text-xs uppercase tracking-wider text-[var(--muted-foreground)]">
-            SPECIALIZE IN:
-          </div>
-          <p className="text-base text-[var(--foreground)]">
-            fullstack apps, sites, dashboards
-            <br />
-            and making tiny details that matter.
-          </p>
-        </div>
-
-        <span className="mb-8 text-base text-[var(--foreground)]">
-          offline, i play{" "}
-          <CustomTooltip
-            text="skate"
-            // content="playing skate."
-            imageUrl="/skate.jpg"
-            underlined={false}
-          />
-          .
-        </span>
+        <p>offline, you’ll probably find me climbing.</p>
       </div>
-      <div className="flex gap-5 mt-8">
+      <nav aria-label="Social links" className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
         <SocialLink href="https://x.com/julius___C" label="X" />
         <SocialLink href="https://github.com/juliuscaezarff" label="GitHub" />
-        <SocialLink
-          href="https://www.linkedin.com/in/julius-caezar/"
-          label="LinkedIn"
-        />
-      </div>
+        <SocialLink href="https://www.linkedin.com/in/julius-caezar/" label="LinkedIn" />
+      </nav>
     </div>
   );
-};
-
-export default Hero;
+}
