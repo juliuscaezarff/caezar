@@ -55,7 +55,7 @@ const WorkExperienceItem: React.FC<WorkExperienceProps> = ({
                 href={website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:underline"
+                className="underline decoration-dotted underline-offset-3"
               >
                 {company}
               </a>
