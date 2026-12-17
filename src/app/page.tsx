@@ -90,7 +90,7 @@ export default function Home() {
         <hr className="border-t border-dotted relative w-[100svw] left-[50%] right-[50%] -translate-x-[50%] my-8" />
 
         <div
-          className="relative min-h-[50vh] w-full z-0"
+          className="relative w-full z-0"
           ref={projectsRef}
           id="projects"
         >
@@ -99,7 +99,7 @@ export default function Home() {
 
         <hr className="border-t border-dotted relative w-[100svw] left-[50%] right-[50%] -translate-x-[50%] my-8" />
         <div
-          className="relative min-h-[50vh] w-full z-0"
+          className="relative w-full z-0"
           ref={workRef}
           id="work"
         >
