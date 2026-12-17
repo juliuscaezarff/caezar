@@ -16,6 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://caezar.vercel.app"),
   title: "Julius Caezar",
   description: "Personal website of Julius Caezar - Developer building ideas",
   generator: "Next.js",
@@ -76,6 +77,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="overflow-x-hidden">
       <body
+        suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased overflow-x-hidden`}
       >
         <ThemeProvider defaultTheme="dark">
