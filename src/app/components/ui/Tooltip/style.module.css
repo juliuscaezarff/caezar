@@ -11,8 +11,8 @@
   background-color: var(--color-tooltip);
   transform-origin: var(--transform-origin);
    transition:
-    transform 0.125s ease-out,
-    opacity 0.125s ease-out;
+    transform 0.15s ease-out,
+    opacity 0.15s ease-out;
   max-width: 280px;
   width: max-content;
 
@@ -78,4 +78,8 @@
   @media (prefers-color-scheme: dark) {
     fill: var(--tooltip-border);
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .Popup { transition: opacity 0.15s ease-out; }
+  .Popup[data-starting-style], .Popup[data-ending-style] { transform: none; }
 }
