@@ -1,16 +1,8 @@
 import React from "react";
 
-import { useTheme } from "../theme-provider";
-import { MoonIcon } from "./ui/icons/moon";
-import { SunIcon } from "./ui/icons/sun";
+import { ThemeToggle } from "./ui/theme-toggle";
 
 function Header() {
-  const { theme, setTheme } = useTheme();
-
-  const handleThemeChange = () => {
-    setTheme(theme === "light" ? "dark" : "light");
-  };
-
   return (
     <div>
       <div className="flex justify-between items-center p-3 w-full z-20">
@@ -19,17 +11,7 @@ function Header() {
         </div>
 
         <div className="flex items-center gap-4">
-          <button
-            onClick={handleThemeChange}
-            className="p-2 rounded-md bg-transparent hover:bg-[var(--accent)] transition-colors"
-            aria-label="Toggle theme"
-          >
-            {theme === "light" ? (
-              <MoonIcon className="text-[var(--muted-foreground)]" />
-            ) : (
-              <SunIcon className="text-[var(--muted-foreground)]" />
-            )}
-          </button>
+          <ThemeToggle />
         </div>
       </div>
 
