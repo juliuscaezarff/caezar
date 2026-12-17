@@ -1,0 +1,22 @@
+# Allow standard search engines and AI search / retrieval agents.
+# Open-source developer tool: explicitly opt in to discovery, RAG grounding, and training signals.
+User-agent: *
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://ui-journey.bymona.dev/sitemap.xml

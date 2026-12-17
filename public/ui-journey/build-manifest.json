@@ -1,0 +1,11 @@
+{
+  "journey": "ui-journey-review",
+  "inputSHA256": "4958bb58f98db72d747d8e04a6902d4c64abecaa61e14eddf2458e81218fa61d",
+  "frameworkSHA256": {
+    "builder.js": "117ac806d24d29969c475d57d995df32aff5a0ca236b94c33ec4af78783d2b1e",
+    "runtime.js": "0ff121276c83283b8a3d640856624d3bfe71ada2f9c0ab52cab0856a43c6183b",
+    "viewer.css": "e436c6ef3bd0693871216ced26e5e14d51982ac3bc202985bc4d37dd0307a679",
+    "mona-sans.woff2": "62e40f6e14e5bbb97132b4513a4d97319ab6aaa46996cf46c7a9f357edadb662"
+  },
+  "screenshots": 46
+}

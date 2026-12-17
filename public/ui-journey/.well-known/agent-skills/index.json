@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "ui-journey-review",
+      "type": "skill-md",
+      "description": "Present implemented UI as an interactive user flow for human review, connecting real screenshots with actions, decisions, errors, and recovery paths. Use when asked to show what was built, map a product journey, or review a feature across screen states.",
+      "url": "https://ui-journey.bymona.dev/.well-known/agent-skills/ui-journey-review/SKILL.md",
+      "digest": "sha256:779ecf8350f2a3a9da574247d0d56adf8b920170daaa1a29a80213979a15905f"
+    }
+  ]
+}

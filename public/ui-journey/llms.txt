@@ -1,0 +1,39 @@
+# ui-journey-review
+
+> Ask your coding agent to show what it built as an interactive pan-and-zoom user flow canvas—connecting real Light/Dark screenshots, actions, decisions, errors, and collapsible branches with zero external dependencies and zero remote network requests.
+
+## 1. Install the Agent Skill (recommended, works in any repo)
+```sh
+npx skills add OffloopHQ/ui-journey-review --skill ui-journey-review
+```
+Self-contained with zero runtime dependencies (requires only **Python 3.10+** and a modern browser). Works across iOS, macOS, Electron, Web, and any repository without touching `package.json`. Read `SKILL.md` and `references/` inside the installed skill before starting a review.
+
+## 2. Capture real evidence
+- Capture real rendered UI (browser, Electron, or native simulator) in both **Light** and **Dark** themes into `assets/*.png`.
+- Cover the shortest main path plus branches where behavior differs: empty, loading, validation/server errors, confirmation modals, and recovery.
+- Never redraw screens, fabricate a second theme, or treat a schematic outline as visual proof. Record unverified gaps explicitly.
+
+## 3. Layout, build & preview (zero deps)
+- Auto-hydrate PNG/JPEG/WebP dimensions, SHA-256 checksums, spine positions, and non-overlapping branch bounds from a concise `spec.json`, then export in one command:
+  `python3 "$SKILL_DIR/scripts/layout.py" spec.json --output journey.json --build dist/review`
+- Validate, build, or preview an existing `journey.json`:
+  - `python3 "$SKILL_DIR/scripts/build.py" journey.json --validate`
+  - `python3 "$SKILL_DIR/scripts/build.py" journey.json --output dist/review`
+  - `python3 "$SKILL_DIR/scripts/build.py" journey.json --serve --port 43192`
+- Inspect image dimensions & SHA-256 directly:
+  `python3 "$SKILL_DIR/scripts/layout.py" --inspect assets/*.png`
+
+## Optional: JS/TS npm package (Playwright / CI / Web Component)
+For JavaScript/TypeScript pipelines or embedding `<ui-journey-review>` inside a web app:
+- `npm i ui-journey-review`
+- Node CLI: `npx ui-journey-review init|layout|validate|build|preview|install-skill`
+- Programmatic API: `import { defineJourney, layoutJourney, buildJourney } from 'ui-journey-review'`
+- Shadow DOM Web Component: `import 'ui-journey-review/viewer'` → `<ui-journey-review>`
+- JSON Schema: `https://unpkg.com/ui-journey-review/src/schema.json`
+
+## Discovery & Companion Endpoints
+- [Interactive Showcase Canvas](https://ui-journey.bymona.dev/): Live 23-screen (46 Light/Dark capture) iOS onboarding flow demo.
+- [Complete Documentation (llms-full.txt)](https://ui-journey.bymona.dev/llms-full.txt): Single-file flattened context (`README.md`, `SKILL.md`, and reference specifications).
+- [Agent Skills Discovery (RFC v0.2.0)](https://ui-journey.bymona.dev/.well-known/agent-skills/index.json): Machine-readable skill manifest with SHA-256 digest.
+- [Atom Release Feed](https://ui-journey.bymona.dev/feed.xml) / [JSON Feed 1.1](https://ui-journey.bymona.dev/feed.json): Subscribe to package and skill releases.
+- [GitHub Repository](https://github.com/OffloopHQ/ui-journey-review): Source code, issue tracker, and MIT license.
