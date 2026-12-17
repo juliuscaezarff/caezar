@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import LinkText from "./md/LinkText";
+import Image from "next/image";
 
 interface WorkExperienceProps {
   company: string;
@@ -10,61 +10,12 @@ interface WorkExperienceProps {
   website?: string;
 }
 
-interface LinkWithTooltipProps {
-  href: string;
-  text: string;
-  description?: string;
-}
-
 interface CompanyLogoProps {
   src: string;
   alt: string;
   href: string;
   zIndex: number;
 }
-
-// Reusable link component with tooltip
-const LinkWithTooltip: React.FC<LinkWithTooltipProps> = ({
-  href,
-  text,
-  description,
-}) => {
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <span className="relative inline-block">
-      <a
-        href={href}
-        className="text-[var(--muted-foreground)] text-sm underline decoration-[1px] underline-offset-3 decoration-[var(--muted-foreground)] cursor-pointer group inline-flex items-center"
-        target="_blank"
-        rel="noopener noreferrer"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
-        {text}
-        <svg
-          className="w-3 h-3 ml-0.5 inline-block"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <line x1="7" y1="17" x2="17" y2="7"></line>
-          <polyline points="7 7 17 7 17 17"></polyline>
-        </svg>
-      </a>
-
-      {description && isHovered && (
-        <div className="absolute z-10 left-0 -bottom-24 w-64 p-3 shadow-lg bg-[var(--tooltip)] border border-[var(--tooltip-border)] rounded text-sm text-[var(--tooltip-foreground)]">
-          {description}
-          <div className="absolute -top-2 left-3 w-4 h-4 bg-[var(--tooltip)] border-t border-l border-[var(--tooltip-border)] transform rotate-45"></div>
-        </div>
-      )}
-    </span>
-  );
-};
 
 // Company logo component with website link and hover effect
 const CompanyLogo: React.FC<CompanyLogoProps> = ({
@@ -89,7 +40,7 @@ const CompanyLogo: React.FC<CompanyLogoProps> = ({
       onMouseLeave={() => setIsHovered(false)}
       style={{ zIndex: isHovered ? 50 : zIndex }}
     >
-      <img src={src} alt={alt} className="w-full h-full object-contain" />
+      <Image src={src} alt={alt} width={36} height={36} className="w-full h-full object-contain" />
       {isHovered && (
         <div className="absolute z-50 left-1/2 -translate-x-1/2 -bottom-8 whitespace-nowrap px-2 py-1 text-xs bg-[var(--tooltip)] text-[var(--tooltip-foreground)] rounded shadow-lg">
           {alt.replace(" logo", "")}
@@ -112,7 +63,7 @@ const WorkExperienceItem: React.FC<WorkExperienceProps> = ({
     <div className="mb-8">
       <div className="flex items-start">
         {logo && (
-          <div className="w-10 h-10 mr-4 flex-shrink-0">
+          <div className="w-8 h-8 mr-3 flex-shrink-0">
             {website ? (
               <a
                 href={website}
@@ -120,14 +71,16 @@ const WorkExperienceItem: React.FC<WorkExperienceProps> = ({
                 rel="noopener noreferrer"
                 className="block w-full h-full"
               >
-                <img
+                <Image
+                  width={32}
+                  height={32}
                   src={logo}
                   alt={`${company} logo`}
                   className="w-full h-full rounded-full object-cover border border-[var(--border)]"
                 />
               </a>
             ) : (
-              <img
+              <Image width={32} height={32}
                 src={logo}
                 alt={`${company} logo`}
                 className="w-full h-full rounded-full object-cover border border-[var(--border)]"
@@ -136,7 +89,7 @@ const WorkExperienceItem: React.FC<WorkExperienceProps> = ({
           </div>
         )}
 
-        <div>
+        <div className="min-w-0">
           <h3 className="text-base font-medium text-[var(--foreground)]">
             {website ? (
               <a
@@ -154,7 +107,7 @@ const WorkExperienceItem: React.FC<WorkExperienceProps> = ({
           <p className="text-sm text-[var(--muted-foreground)] mb-4">
             {position}
           </p>
-          <ul className="text-sm text-[var(--foreground)] list-disc pl-4 marker:text-[var(--muted-foreground)]">
+          <ul className="text-[0.9375rem] leading-relaxed text-[var(--foreground)] list-disc pl-4 marker:text-[var(--muted-foreground)]">
             {description.map((item, index) => (
               <li key={index} className="mb-2">
                 {item}
@@ -222,9 +175,7 @@ const Work: React.FC = () => {
         "Direct involvement in interface design, focusing on usability, visual consistency, and attention to small details.",
         <>
           Built{" "}
-          <LinkText href="https://www.ostudioarete.com.br">
-            Arete&apos;s
-          </LinkText>{" "}
+          <a href="https://www.ostudioarete.com.br" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] underline decoration-dotted underline-offset-4">Arete&apos;s</a>{" "}
           own website as part of the studio&apos;s launch.
         </>,
       ],
@@ -233,8 +184,8 @@ const Work: React.FC = () => {
 
   return (
     <div className="py-8 px-4">
-      <h1 className="text-3xl font-bold mb-6 text-[var(--foreground)]">work</h1>
-      <div className="max-w-2xl">
+      <h2 className="text-xl font-medium mb-6 text-[var(--foreground)]">work</h2>
+      <div className="max-w-2xl lg:max-w-[55%]">
         {workExperiences.map((work, index) => (
           <WorkExperienceItem
             key={index}
