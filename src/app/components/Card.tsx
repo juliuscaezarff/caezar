@@ -25,10 +25,11 @@ import { Vector3 } from "three";
 
 // Extend Three.js with meshline components
 extend({ MeshLineGeometry, MeshLineMaterial });
-useGLTF.preload(
-  "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/5huRVDzcoDwnbgrKUo1Lzs/53b6dd7d6b4ffcdbd338fa60265949e1/tag.glb"
-);
-useTexture.preload("/band.png");
+const MODEL_URL = "/julius.glb";
+const BAND_TEXTURE_URL = "/band.jpg";
+
+useGLTF.preload(MODEL_URL);
+useTexture.preload(BAND_TEXTURE_URL);
 
 // Add proper type declarations for the extended components
 declare global {
@@ -77,7 +78,41 @@ interface ExtendedRigidBody extends RapierRigidBody {
   lerped?: THREE.Vector3;
 }
 
+function StaticCard() {
+  return (
+    <div aria-hidden="true" className="flex h-full flex-col items-center border-l border-dotted border-[var(--border)]">
+      <div className="h-[30%] w-5 bg-neutral-900" />
+      <div className="h-5 w-5 rounded-full border-4 border-neutral-700" />
+      <div className="w-[min(52%,210px)] aspect-[2/3] rounded-xl border border-neutral-700 shadow-xl" style={{ backgroundImage: "url('/card-texture.png')", backgroundSize: "200% 133.333%", backgroundPosition: "top left" }} />
+    </div>
+  );
+}
+
 export default function Card() {
+  const [webglAvailable, setWebglAvailable] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const viewport = window.matchMedia("(min-width: 1024px)");
+    const checkWebgl = () => {
+      if (!viewport.matches) {
+        setWebglAvailable(null);
+        return;
+      }
+      const canvas = document.createElement("canvas");
+      canvas.addEventListener("webglcontextcreationerror", (event) => event.preventDefault());
+      try {
+        const context = canvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: false });
+        setWebglAvailable(Boolean(context));
+        context?.getExtension("WEBGL_lose_context")?.loseContext();
+      } catch {
+        setWebglAvailable(false);
+      }
+    };
+    checkWebgl();
+    viewport.addEventListener("change", checkWebgl);
+    return () => viewport.removeEventListener("change", checkWebgl);
+  }, []);
+
   return (
     <div
       className="sticky top-0 right-0 h-screen pointer-events-none z-10"
@@ -91,14 +126,17 @@ export default function Card() {
         maxHeight: "891px",
       }}
     >
-      <Canvas
+      {webglAvailable === false ? <StaticCard /> : webglAvailable && <Canvas
+        onCreated={({ gl }) => {
+          gl.domElement.addEventListener("webglcontextlost", () => setWebglAvailable(false), { once: true });
+        }}
         camera={{ position: [0, 0, 13], fov: 25 }}
         className="pointer-events-auto overflow-visible border-l border-dotted border-[var(--border)] border-opacity-40"
         gl={{ alpha: true, antialias: true, premultipliedAlpha: false }}
       >
         <ambientLight intensity={Math.PI} />
         <Physics interpolate gravity={[0, -40, 0]} timeStep={1 / 120}>
-          <Band position={[0, 0, 0]} />
+          <Band />
         </Physics>
         <Environment background={false}>
           <Lightformer
@@ -130,7 +168,7 @@ export default function Card() {
             scale={[100, 10, 1]}
           />
         </Environment>
-      </Canvas>
+      </Canvas>}
     </div>
   );
 }
@@ -138,13 +176,11 @@ export default function Card() {
 interface BandProps {
   maxSpeed?: number;
   minSpeed?: number;
-  position?: [number, number, number];
 }
 
 function Band({
   maxSpeed = 50,
   minSpeed = 10,
-  position = [0, 0, 0],
 }: BandProps) {
   // Using the proper type for meshline components
   const band = useRef<MeshLineRef>(null);
@@ -164,18 +200,10 @@ function Band({
   } as const;
 
   // First cast to unknown, then to CustomGLTFResult to avoid TypeScript casting errors
-  const gltf = useGLTF(
-    process.env.NODE_ENV === "development"
-      ? "http://localhost:3000/julius.glb"
-      : "https://caezar.vercel.app/julius.glb"
-  );
+  const gltf = useGLTF(MODEL_URL);
   const { nodes, materials } = gltf as unknown as CustomGLTFResult;
 
-  const texture = useTexture(
-    process.env.NODE_ENV === "development"
-      ? "http://localhost:3000/band.jpg"
-      : "https://caezar.vercel.app/band.jpg"
-  );
+  const texture = useTexture(BAND_TEXTURE_URL);
   const { width, height } = useThree((state) => state.size);
   const [curve] = useState(
     () =>
