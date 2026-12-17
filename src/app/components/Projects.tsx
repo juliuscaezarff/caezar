@@ -48,10 +48,19 @@ const projects = [
 const Projects: React.FC = () => {
   return (
     <div className="py-8 px-4">
-      <h1 className="text-3xl font-bold mb-6 text-[var(--foreground)]">
+      <h2 className="text-xl font-medium mb-6 text-[var(--foreground)]">
         projects
-      </h1>
-      <div className="max-w-2xl">
+      </h2>
+      <div className="max-w-2xl lg:max-w-[55%]">
+        {/* <div className="mb-8 flex items-start">
+          <Image src="/ui-journey/favicon.svg" alt="" width={32} height={32} className="w-8 h-8 mr-3 shrink-0 rounded-full" />
+          <div className="min-w-0">
+            <Link href="/projects/ui-journey" className="text-[var(--muted-foreground)] underline decoration-dotted underline-offset-3">
+              UI Journey Review (example)
+            </Link>
+            <p className="text-sm text-[var(--muted-foreground)] mt-1">Explore the original interactive canvas and mobile screens.</p>
+          </div>
+        </div> */}
         {projects.map((project) => (
           <ProjectItem
             key={project.title}
