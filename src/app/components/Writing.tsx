@@ -21,10 +21,10 @@ export function Writing({ postsMetadata }: BlogPageProps) {
 
   return (
     <div className="py-4 px-4">
-      <h1 className="text-3xl font-bold mb-6 text-[var(--foreground)]">
+      <h2 className="text-xl font-medium mb-6 text-[var(--foreground)]">
         writing
-      </h1>
-      <div className="max-w-2xl">
+      </h2>
+      <div className="max-w-2xl lg:max-w-[55%]">
         <div className="flex justify-between pb-4 align-middle text-sm tracking-[0.01em] text-neutral-400">
           <span>recent</span>
           <LinkArrow href="/blog" className="flex w-fit text-sm text-neutral-400">
