@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 
 interface WorkExperienceProps {
@@ -9,47 +9,6 @@ interface WorkExperienceProps {
   logo?: string;
   website?: string;
 }
-
-interface CompanyLogoProps {
-  src: string;
-  alt: string;
-  href: string;
-  zIndex: number;
-}
-
-// Company logo component with website link and hover effect
-const CompanyLogo: React.FC<CompanyLogoProps> = ({
-  src,
-  alt,
-  href,
-  zIndex,
-}) => {
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`relative w-9 h-9 rounded-full border-2 border-[var(--background)] overflow-hidden ${
-        zIndex < 40 ? "-ml-4" : ""
-      } hover:z-50 transition-all duration-200 ${
-        isHovered ? "scale-110 z-50" : `z-${zIndex}`
-      }`}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      style={{ zIndex: isHovered ? 50 : zIndex }}
-    >
-      <Image src={src} alt={alt} width={36} height={36} className="w-full h-full object-contain" />
-      {isHovered && (
-        <div className="absolute z-50 left-1/2 -translate-x-1/2 -bottom-8 whitespace-nowrap px-2 py-1 text-xs bg-[var(--tooltip)] text-[var(--tooltip-foreground)] rounded shadow-lg">
-          {alt.replace(" logo", "")}
-          <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[var(--tooltip)] transform rotate-45"></div>
-        </div>
-      )}
-    </a>
-  );
-};
 
 // Work experience item component
 const WorkExperienceItem: React.FC<WorkExperienceProps> = ({
@@ -90,7 +49,7 @@ const WorkExperienceItem: React.FC<WorkExperienceProps> = ({
         )}
 
         <div className="min-w-0">
-          <h3 className="text-base font-medium text-[var(--foreground)]">
+          <h3 className="text-base font-normal text-[var(--muted-foreground)]">
             {website ? (
               <a
                 href={website}
@@ -107,7 +66,7 @@ const WorkExperienceItem: React.FC<WorkExperienceProps> = ({
           <p className="text-sm text-[var(--muted-foreground)] mb-4">
             {position}
           </p>
-          <ul className="text-[0.9375rem] leading-relaxed text-[var(--foreground)] list-disc pl-4 marker:text-[var(--muted-foreground)]">
+          <ul className="text-[0.9375rem] leading-relaxed text-[var(--muted-foreground)] list-disc pl-4 marker:text-[var(--muted-foreground)]">
             {description.map((item, index) => (
               <li key={index} className="mb-2">
                 {item}
@@ -123,31 +82,19 @@ const WorkExperienceItem: React.FC<WorkExperienceProps> = ({
 // Collaboration logos component
 const CollaborationLogos: React.FC = () => {
   const companies = [
-    {
-      name: "Vorld",
-      logo: "/companies/synapx.jpg",
-      website: "https://synapx.tech/",
-      zIndex: 40,
-    },
+    { name: "Arete", logo: "/companies/arete.png", website: "https://www.ostudioarete.com.br/" },
+    { name: "Synapx", logo: "/companies/synapx.jpg", website: "https://synapx.tech/" },
   ];
 
   return (
     <div className="mb-8">
-      <p className="text-xs text-[var(--muted-foreground)] mb-3">
-        also worked at
-      </p>
-      <div className="flex items-center">
-        <div className="relative flex">
-          {companies.map((company) => (
-            <CompanyLogo
-              key={company.name}
-              src={company.logo}
-              alt={`${company.name} logo`}
-              href={company.website}
-              zIndex={company.zIndex}
-            />
-          ))}
-        </div>
+      <p className="text-xs text-[var(--muted-foreground)] mb-3">also worked at</p>
+      <div className="flex items-center gap-2">
+        {companies.map((company) => (
+          <a key={company.name} href={company.website} target="_blank" rel="noopener noreferrer" aria-label={company.name} title={company.name} className="block size-8 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4">
+            <Image src={company.logo} alt="" width={32} height={32} className="size-full rounded-full object-cover border border-[var(--border)]" />
+          </a>
+        ))}
       </div>
     </div>
   );
@@ -157,27 +104,22 @@ const Work: React.FC = () => {
   // Work experience data structured in an array
   const workExperiences = [
     {
+      company: "Courtline",
+      position: "Founding Engineer [Present]",
+      logo: "/companies/courtline.jpeg",
+      website: "https://courtline.io/",
+      description: [
+        "Building a platform that brings together players, clubs, and matches for racquet sports.",
+      ],
+    },
+    {
       company: "Beyond The Bytes",
-      position: "Full Stack Engineer [Present]",
+      position: "Full Stack Engineer",
       logo: "/companies/beyond.png",
       website: "https://beyondthebytes.com.br/",
       description: [
         "Development and maintenance of front-end and back-end functionalities, with a focus on scalability and performance.",
         "Active participation in technical and design decisions, code organization, and evolution of the production database.",
-      ],
-    },
-    {
-      company: "Arete",
-      position: "Design Engineer",
-      logo: "/companies/arete.png",
-      website: "https://www.ostudioarete.com.br/",
-      description: [
-        "Direct involvement in interface design, focusing on usability, visual consistency, and attention to small details.",
-        <>
-          Built{" "}
-          <a href="https://www.ostudioarete.com.br" target="_blank" rel="noopener noreferrer" className="text-[var(--foreground)] underline decoration-dotted underline-offset-4">Arete&apos;s</a>{" "}
-          own website as part of the studio&apos;s launch.
-        </>,
       ],
     },
   ];
