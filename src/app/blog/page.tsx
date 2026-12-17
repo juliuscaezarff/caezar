@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import PostPreview from "@/app/components/posts/post-preview";
 import BlogListClient from "./BlogListClient";
 
 export interface BlogPageProps {
