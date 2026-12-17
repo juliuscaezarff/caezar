@@ -3,46 +3,45 @@
 import React from "react";
 import { ProjectItem } from "./ui/ProjectItem";
 
-const projects = [
+const projects: { title: string; link?: string; logo?: string; logoClassName?: string; description?: string; preview?: string }[] = [
   {
-    title: "HelpMind",
-    link: "https://helpmind.com.br",
-    logo: "/projects/helpmind.png",
-    description:
-      "Online platform for psychologists with scheduling, sessions, and insights.",
-    preview: "/projects/helpmind-preview.png",
+    title: "Instructor",
+    link: "https://github.com/juliuscaezarff/instructor",
+    logo: "/projects/instructor.svg",
+    logoClassName: "object-contain p-0.5 bg-white",
+    description: "A visual development environment for working with AI coding agents.",
+  },
+  {
+    title: "prroxy",
+  },
+  {
+    title: "jug",
+    link: "https://github.com/juliuscaezarff/jug",
+    logo: "/projects/jug.png",
+    logoClassName: "scale-[1.35]",
+    description: "A climbing journal to track routes, attempts, and progress.",
   },
   {
     title: "Memora",
     link: "https://memora-web-ten.vercel.app/",
     logo: "/projects/brain.svg",
-    description:
-      "Memora is a place to organize and share your bookmarks, without the usual noise.",
+    logoClassName: "object-contain p-1 bg-white",
+    description: "A place to organize and share bookmarks, without the usual noise.",
     preview: "/projects/memora-preview.png",
   },
   {
-    title: "Troko",
-    link: "https://marketplace.visualstudio.com/items?itemName=dakshie.waverider",
-    logo: "/projects/troko.png",
-    description:
-      "Smart finance hub with AI expense tracking and custom categories.",
-    preview: "/projects/troko-preview.png",
+    title: "Quill",
+    link: "https://quill-livid.vercel.app/",
+    logo: "/projects/quill.svg",
+    description: "A distraction-free place for your notes.",
   },
   {
     title: "Daility",
     link: "https://daility.vercel.app/",
     logo: "/projects/daility.jpg",
-    description: "Online planner for students with tasks and Pomodoro focus.",
+    description: "An online planner for students with tasks and Pomodoro focus.",
     preview: "/projects/daility-preview.png",
   },
-  // {
-  //   title: "Docsy",
-  //   link: "https://github.com/Dksie09/Docsy",
-  //   logo: "/projects/docsy.png",
-  //   description:
-  //     "A smart extension that skims through the documentation for you, and delivers you the exact parts you were looking for.",
-  //   preview: "/projects/docsy-preview.mp4",
-  // },
 ];
 
 const Projects: React.FC = () => {
@@ -67,6 +66,7 @@ const Projects: React.FC = () => {
             title={project.title}
             link={project.link}
             logo={project.logo}
+            logoClassName={project.logoClassName}
             description={project.description}
             preview={project.preview}
           />
