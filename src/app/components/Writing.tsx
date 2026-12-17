@@ -25,9 +25,9 @@ export function Writing({ postsMetadata }: BlogPageProps) {
         writing
       </h2>
       <div className="max-w-2xl lg:max-w-[55%]">
-        <div className="flex justify-between pb-4 align-middle text-sm tracking-[0.01em] text-neutral-400">
+        <div className="flex justify-between pb-4 align-middle text-sm tracking-[0.01em] text-[var(--muted-foreground)]">
           <span>recent</span>
-          <LinkArrow href="/blog" className="flex w-fit text-sm text-neutral-400">
+          <LinkArrow href="/blog" className="flex w-fit text-sm text-[var(--muted-foreground)]">
             Older
           </LinkArrow>
         </div>
