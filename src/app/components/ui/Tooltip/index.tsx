@@ -1,9 +1,8 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { Tooltip } from "@base-ui-components/react/tooltip";
-import { motion } from "framer-motion";
-
 import styles from "./style.module.css";
 
 interface TooltipProps {
@@ -16,109 +15,24 @@ interface TooltipProps {
   text?: string;
   showExternalIcon?: boolean;
   underlined?: boolean;
+  emphasized?: boolean;
 }
 
-const CustomTooltip: React.FC<TooltipProps> = ({
-  children,
-  content,
-  imageUrl,
-  side = "top",
-  sideOffset = 5,
-  href,
-  text,
-  showExternalIcon = true,
-  underlined = true,
-}) => {
-  const baseTriggerClass =
-    "text-[var(--muted-foreground)] group inline-flex items-center";
-  const underlineClass = underlined
-    ? "decoration-[1px] underline dotted underline-offset-3 decoration-[var(--muted-foreground)]"
-    : "";
-  const triggerContent = text ? (
-    href ? (
-      <motion.a
-        href={href}
-        target="_blank"
-        className={`${baseTriggerClass} ${underlineClass} hover:text-[var(--link-foreground)]`}
-        whileHover="hover"
-        initial="initial"
-        variants={{
-          initial: {},
-          hover: {},
-        }}
-      >
-        {text}
-        {href && showExternalIcon && (
-          <motion.svg
-            className="w-3 h-3 ml-0.5 inline-block"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            variants={{
-              initial: {
-                x: 0,
-                y: 0,
-              },
-              hover: {
-                x: 2,
-                y: -2,
-              },
-            }}
-            transition={{
-              type: "tween",
-              duration: 0.2,
-              ease: "easeOut",
-            }}
-          >
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </motion.svg>
-        )}
-      </motion.a>
-    ) : (
-      <motion.span
-        className={`${baseTriggerClass} ${underlineClass}`}
-        whileHover="hover"
-        initial="initial"
-        variants={{
-          initial: {},
-          hover: {},
-        }}
-      >
-        {text}
-      </motion.span>
-    )
-  ) : (
-    children
-  );
-
+const CustomTooltip: React.FC<TooltipProps> = ({ children, content, imageUrl, side = "top", sideOffset = 5, href, text, underlined = true, emphasized = false }) => {
+  const triggerClass = `${emphasized ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)]"} inline-flex items-center ${underlined ? "underline decoration-dotted underline-offset-3" : ""}`;
   return (
-    <Tooltip.Root>
-      <Tooltip.Trigger>{triggerContent}</Tooltip.Trigger>
+    <Tooltip.Root delay={100}>
+      {href && text ? (
+        <Tooltip.Trigger render={<a href={href} target="_blank" rel="noopener noreferrer" />} className={triggerClass}>{text}</Tooltip.Trigger>
+      ) : (
+        <Tooltip.Trigger className={`${triggerClass} cursor-help`}>{text ?? children}</Tooltip.Trigger>
+      )}
       <Tooltip.Portal>
         <Tooltip.Positioner side={side} sideOffset={sideOffset}>
           <Tooltip.Popup className={styles.Popup}>
-            {imageUrl && (
-              <div style={{ marginBottom: "8px" }}>
-                <img
-                  src={imageUrl}
-                  alt=""
-                  style={{
-                    width: "100%",
-                    height: "120px",
-                    objectFit: "cover",
-                    borderRadius: "6px",
-                  }}
-                />
-              </div>
-            )}
-            <div>{content}</div>
-            <Tooltip.Arrow className={styles.Arrow}>
-              <ArrowSvg />
-            </Tooltip.Arrow>
+            {imageUrl && <Image src={imageUrl} alt="" width={280} height={120} className="w-full h-[120px] object-cover rounded-md" />}
+            {content}
+            <Tooltip.Arrow className={styles.Arrow}><ArrowSvg /></Tooltip.Arrow>
           </Tooltip.Popup>
         </Tooltip.Positioner>
       </Tooltip.Portal>
